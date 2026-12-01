@@ -31,7 +31,8 @@ export const LOGO_WHITE = asset('highlights-chicago-logo-white.webp')
 /** Shared brand photos used on every area page. */
 export const PHOTOS = {
   hero: {src: asset('gen-roof-site-assessment.webp'), alt: 'Highlights Chicago electrician on a Chicago roof recording a site assessment on a tablet', illustrative: true},
-  van: {src: asset('van-chicago-skyline.webp'), alt: 'Highlights Chicago service van in front of the Chicago skyline at dusk'},
+  van: {src: asset('van-highlights-side.webp'), alt: 'Highlights Chicago service van in its blue and green wrap, parked on a Chicago street'},
+  vanFront: {src: asset('van-highlights-front.webp'), alt: 'Highlights Chicago service van parked on a Chicago street outside a brick building'},
   techTesting: {src: asset('tech-panel-testing.webp'), alt: 'Highlights Chicago electrician testing a panel with a multimeter', illustrative: true},
 } satisfies Record<string, Photo>
 

@@ -13,7 +13,7 @@ export function WhoBlock({ctx}: {ctx: AreaCtx}) {
       <AreaHead id="who-title" title="Who you're actually calling" editorial={editorial}
         lede="A family-owned Chicago electrical contracting company on N Lincoln Ave, run by its founder, with salaried electricians in named crews. Nobody sells your phone number on, and nobody earns a commission on what you're quoted." />
       <div className="ds-cred">
-        <PhotoFrame photo={PHOTOS.van} pill={false} className="ds-cred-photo">
+        <PhotoFrame photo={PHOTOS.vanFront} pill={false} className="ds-cred-photo">
           {co.address?.street && <span className="ds-address-chip"><Icon name="mapPin" size={16} />{co.address.street}</span>}
         </PhotoFrame>
         <div className="ds-cred-stats">
