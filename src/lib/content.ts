@@ -51,9 +51,12 @@ export async function getAreaPage(slug: string, draft = false): Promise<AreaPage
   }
 }
 
-/** Published area slugs with their last edit, for the sitemap. Never includes drafts. */
+/** Published area slugs with their last edit, for the sitemap. Never includes drafts; read fresh, not from a cache. */
 export async function getSitemapAreas(): Promise<Array<{slug: string; _updatedAt?: string}>> {
-  if (contentSource === 'sanity') return (await client.fetch<Array<{slug: string; _updatedAt?: string}>>(AREA_SITEMAP_QUERY)) || []
+  if (contentSource === 'sanity') {
+    const live = client.withConfig({useCdn: false})
+    return (await live.fetch<Array<{slug: string; _updatedAt?: string}>>(AREA_SITEMAP_QUERY, {}, {cache: 'no-store'})) || []
+  }
   return (await localDocs()).filter((doc) => doc._type === 'areaPage').map(fromLocal).map((page) => ({slug: page.slug}))
 }
 

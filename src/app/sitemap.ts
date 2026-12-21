@@ -4,7 +4,8 @@ import {BASE_PATH, PUBLIC_SITE_ORIGIN, areaPageUrl} from '@/lib/urls'
 
 // Next serves this at /service-areas/sitemap.xml (basePath applies to it). Every <loc> is on the public
 // domain, which Cloudflare proxies to this app, so the file can be submitted in Search Console as is.
-export const revalidate = 3600
+// Built on every request: with a timed cache the file kept an old list of areas for days after a publish.
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const areas = await getSitemapAreas()
